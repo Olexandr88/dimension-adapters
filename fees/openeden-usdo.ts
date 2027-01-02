@@ -71,7 +71,8 @@ const fetch = async (options: FetchOptions) => {
     target: configs[options.chain].USDO,
     params: ['1000000000000000000'],
   })
-  const yieldCollected = Number(totalSupply) * (Number(rateAfter) - Number(rateBefore)) / 1e18
+  // totalSupply is already rebased (shares * rateAfter), so divide by rateAfter to get the shares
+  const yieldCollected = Number(totalSupply) * (Number(rateAfter) - Number(rateBefore)) / Number(rateAfter)
 
   const dailySupplySideRevenue = options.createBalances()
   dailyFees.add(configs[options.chain].USDO, yieldCollected, METRIC.ASSETS_YIELDS)
